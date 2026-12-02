@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tannentaxi | Weihnachtsbaum-Lieferservice Soltau</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#14281d; --cream:#f6f1e7; --gold:#c9a45c; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+  body { font-family:'Inter',sans-serif; color:var(--cream); background:var(--green); }
+  section { min-height:100vh; scroll-snap-align:start; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:60px 24px; position:relative; overflow:hidden; }
+  h1,h2 { font-family:'Playfair Display',serif; font-weight:700; }
+  h1 { font-size:clamp(2.4rem,6vw,4.5rem); line-height:1.1; margin-bottom:20px; }
+  h2 { font-size:clamp(2rem,4.5vw,3.2rem); margin-bottom:18px; }
+  .brand { font-family:'Playfair Display',serif; font-size:clamp(1.6rem,3vw,2.2rem); letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:24px; }
+  .label { letter-spacing:4px; text-transform:uppercase; font-size:.8rem; color:var(--gold); margin-bottom:16px; }
+  p.lead { font-size:1.15rem; font-weight:300; max-width:580px; opacity:.9; }
+  .photo { position:absolute; inset:0; background-size:cover; background-position:center; z-index:-2; transform:scale(1.1); transition:transform 6s ease; }
+  section.visible .photo { transform:scale(1); }
+  .shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(10,20,14,.55),rgba(10,20,14,.85)); z-index:-1; }
+  .btn { display:inline-block; margin-top:34px; padding:15px 38px; border:1px solid var(--gold); color:var(--cream); text-decoration:none; letter-spacing:2px; text-transform:uppercase; font-size:.85rem; transition:.3s; }
+  .btn:hover, .btn.solid { background:var(--gold); color:var(--green); }
+  .reveal { opacity:0; transform:translateY(40px); transition:opacity 1s ease, transform 1s ease; }
+  section.visible .reveal { opacity:1; transform:none; }
+  section.visible .reveal:nth-child(2){transition-delay:.15s} section.visible .reveal:nth-child(3){transition-delay:.3s} section.visible .reveal:nth-child(4){transition-delay:.45s}
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:30px; max-width:1000px; width:100%; margin-top:30px; }
+  .step { border-top:1px solid var(--gold); padding-top:20px; text-align:left; }
+  .step .num { font-family:'Playfair Display',serif; font-size:2.6rem; color:var(--gold); }
+  .step h3 { font-weight:600; margin:6px 0; }
+  .step p { font-weight:300; opacity:.85; }
+  .prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:24px; max-width:900px; width:100%; margin-top:30px; }
+  .price { background:rgba(246,241,231,.06); border:1px solid rgba(201,164,92,.4); padding:36px 20px; backdrop-filter:blur(6px); }
+  .price.top { border-color:var(--gold); background:rgba(201,164,92,.12); }
+  .price .size { letter-spacing:3px; text-transform:uppercase; font-size:.8rem; color:var(--gold); }
+  .price .amount { font-family:'Playfair Display',serif; font-size:3.2rem; margin:10px 0; }
+  .price .where { font-family:'Playfair Display',serif; font-size:1.6rem; margin:10px 0 6px; }
+  .price p { font-weight:300; opacity:.85; }
+  .price a { color:inherit; text-decoration:none; display:block; margin-top:6px; }
+  .price a:hover { color:var(--gold); }
+  .note { margin-top:26px; font-weight:300; opacity:.75; font-size:.95rem; }
+  .hint { margin-top:30px; padding:18px 26px; border:1px solid var(--gold); max-width:620px; font-size:1.05rem; }
+  .hint strong { color:var(--gold); }
+  .light { background:var(--cream); color:var(--green); }
+  .light .price { background:#fff; color:var(--green); border-color:#e2d6bd; }
+  .light .btn { color:var(--green); }
+  .phone { display:block; font-family:'Playfair Display',serif; font-size:clamp(2.2rem,6vw,3.6rem); color:var(--cream); text-decoration:none; margin:16px 0 8px; }
+  .phone:hover { color:var(--gold); }
+  .names { letter-spacing:3px; text-transform:uppercase; font-size:.9rem; color:var(--gold); }
+  .dots { position:fixed; right:22px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px; z-index:10; }
+  .dots a { width:10px; height:10px; border:1px solid var(--gold); border-radius:50%; transition:.3s; }
+  .dots a.active { background:var(--gold); }
+  .arrow { position:absolute; bottom:28px; width:22px; height:22px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg); animation:bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0) rotate(45deg)} 50%{transform:translateY(10px) rotate(45deg)} }
+  footer { font-size:.8rem; opacity:.6; margin-top:50px; }
+</style>
+</head>
+<body>
+
+<nav class="dots">
+  <a href="#start"></a><a href="#ablauf"></a><a href="#standorte"></a><a href="#preise"></a><a href="#extras"></a><a href="#team"></a><a href="#kontakt"></a>
+</nav>
+
+<section id="start">
+  <div class="photo" style="background-image:url('https://loremflickr.com/1600/1000/christmastree,snow?lock=12')"></div>
+  <div class="shade"></div>
+  <div class="brand reveal">Tannentaxi</div>
+  <h1 class="reveal">Ihr Weihnachtsbaum.<br>Bis vor die Haustür.</h1>
+  <p class="lead reveal">Sie suchen den Baum aus. Wir bringen ihn nach Hause – noch am selben Tag.</p>
+  <a class="btn reveal" href="#ablauf">So funktioniert's</a>
+  <div class="arrow"></div>
+</section>
+
+<section id="ablauf">
+  <div class="photo" style="background-image:url('https://loremflickr.com/1600/1000/christmastrees,forest?lock=7')"></div>
+  <div class="shade"></div>
+  <div class="label reveal">Der Ablauf</div>
+  <h2 class="reveal">Einfacher geht's nicht.</h2>
+  <div class="steps reveal">
+    <div class="step"><div class="num">01</div><h3>Baum kaufen</h3><p>An einem beliebigen Verkaufsstand in Soltau und Umgebung.</p></div>
+    <div class="step"><div class="num">02</div><h3>Am Kauftag anrufen</h3><p>Rufen Sie uns direkt nach dem Kauf an – kurz und unkompliziert.</p></div>
+    <div class="step"><div class="num">03</div><h3>Wir holen ihn ab</h3><p>Wir kommen zum Stand und holen Ihren Baum ab.</p></div>
+    <div class="step"><div class="num">04</div><h3>Noch am selben Tag</h3><p>Ihr Baum ist innerhalb von ein bis zwei Stunden bei Ihnen.</p></div>
+  </div>
+  <a class="btn reveal" href="#standorte">Wo wir abholen</a>
+</section>
+
+<section id="standorte" class="light">
+  <div class="label reveal">Überall in Soltau &amp; Umgebung</div>
+  <h2 class="reveal">Egal wo Sie kaufen – wir kommen hin.</h2>
+  <p class="lead reveal">Ob Supermarkt, Baumarkt, Hofverkauf oder Stand im Dorf: Überall, wo es in Soltau und Umgebung Weihnachtsbäume gibt, holen wir Ihren Baum ab.</p>
+  <div class="hint reveal"><strong>Wichtig:</strong> Bitte rufen Sie uns am Tag des Kaufs an. Dann holen wir Ihren Baum am Stand ab und liefern ihn direkt zu Ihnen.</div>
+  <a class="btn reveal" href="#preise">Zu den Preisen</a>
+</section>
+
+<section id="preise">
+  <div class="photo" style="background-image:url('https://loremflickr.com/1600/1000/christmas,tree,lights?lock=5')"></div>
+  <div class="shade"></div>
+  <div class="label reveal">Transparente Preise</div>
+  <h2 class="reveal">Ein Preis. Keine Überraschungen.</h2>
+  <div class="prices reveal">
+    <div class="price"><div class="size">Klein · bis 1,50 m</div><div class="amount">15 €</div></div>
+    <div class="price top"><div class="size">Mittel · bis 2,00 m</div><div class="amount">20 €</div></div>
+    <div class="price"><div class="size">Groß · über 2,00 m</div><div class="amount">25 €</div></div>
+  </div>
+  <p class="note reveal">Lieferung in Soltau und Umgebung. Bezahlung bar oder per Überweisung.</p>
+  <a class="btn reveal" href="#extras">Extras ansehen</a>
+</section>
+
+<section id="extras">
+  <div class="photo" style="background-image:url('https://loremflickr.com/1600/1000/christmas,livingroom?lock=3')"></div>
+  <div class="shade"></div>
+  <div class="label reveal">Rundum-Service</div>
+  <h2 class="reveal">Mehr als nur Lieferung.</h2>
+  <div class="prices reveal">
+    <div class="price"><div class="size">Aufstellen im Ständer</div><div class="amount">+ 5 €</div></div>
+    <div class="price"><div class="size">Abholung im Januar</div><div class="amount">+ 10 €</div></div>
+  </div>
+  <a class="btn reveal" href="#team">Wer wir sind</a>
+</section>
+
+<section id="team" class="light">
+  <div class="label reveal">Das Team</div>
+  <h2 class="reveal">Zwei Jungs aus Soltau.</h2>
+  <p class="lead reveal">Kein Schleppen, keine Nadeln im Auto. Wir sorgen dafür, dass Ihr Baum sicher und pünktlich bei Ihnen ankommt.</p>
+  <div class="prices reveal">
+    <div class="price"><div class="where">Jonathan Reisewitz</div><a href="tel:015732562556">01573 256 2556</a></div>
+    <div class="price"><div class="where">Jakob Weber</div><a href="tel:015120279334">0151 2027 9334</a></div>
+  </div>
+  <a class="btn reveal" href="#kontakt">Kontakt</a>
+</section>
+
+<section id="kontakt">
+  <div class="photo" style="background-image:url('https://loremflickr.com/1600/1000/christmas,lights?lock=21')"></div>
+  <div class="shade"></div>
+  <div class="brand reveal">Tannentaxi</div>
+  <h2 class="reveal">Baum gekauft? Rufen Sie an.</h2>
+  <div class="reveal">
+    <a class="phone" href="tel:015732562556">01573 256 2556</a>
+    <div class="names">Jonathan Reisewitz &amp; Jakob Weber</div>
+  </div>
+  <p class="note reveal"><a style="color:inherit" href="mailto:reisewitz.jonathan@icloud.com">reisewitz.jonathan@icloud.com</a> · 29614 Soltau</p>
+  <a class="btn solid reveal" href="https://wa.me/4915732562556">Per WhatsApp schreiben</a>
+  <footer>© 2026 Tannentaxi · Jonathan Reisewitz &amp; Jakob Weber · Soltau</footer>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const dots = document.querySelectorAll('.dots a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        const i = [...sections].indexOf(e.target);
+        dots.forEach((d, j) => d.classList.toggle('active', i === j));
+      }
+    });
+  }, { threshold: 0.5 });
+  sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html
