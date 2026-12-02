@@ -1,0 +1,83 @@
+ html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tannentaxi Flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#14281d; --cream:#f6f1e7; --gold:#c9a45c; }
+  @page { size:A5; margin:0; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body { background:#ddd; font-family:'Inter',sans-serif; display:flex; justify-content:center; padding:20px; }
+  .flyer { width:148mm; height:210mm; background:var(--green); color:var(--cream); position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; text-align:center; padding:14mm 12mm 10mm; }
+  .bg { position:absolute; inset:0; background:url('https://loremflickr.com/800/1100/christmastree,snow?lock=12') center/cover; opacity:.28; }
+  .flyer > *:not(.bg) { position:relative; }
+  .frame { position:absolute; inset:6mm; border:1px solid var(--gold); pointer-events:none; }
+  .brand { font-family:'Playfair Display',serif; letter-spacing:7px; text-transform:uppercase; color:var(--gold); font-size:15pt; }
+  .tag { font-size:7.5pt; letter-spacing:4px; text-transform:uppercase; opacity:.8; margin-top:2mm; }
+  h1 { font-family:'Playfair Display',serif; font-size:30pt; line-height:1.05; margin:9mm 0 3mm; }
+  h1 em { color:var(--gold); font-style:italic; }
+  .sub { font-weight:300; font-size:10.5pt; max-width:110mm; }
+  .steps { display:flex; justify-content:space-between; width:100%; margin:8mm 0 6mm; }
+  .step { flex:1; border-top:1px solid var(--gold); padding-top:2.5mm; margin:0 2mm; }
+  .step b { font-family:'Playfair Display',serif; color:var(--gold); font-size:15pt; display:block; }
+  .step span { font-size:8.5pt; }
+  .prices { display:flex; gap:3mm; width:100%; }
+  .p { flex:1; border:1px solid rgba(201,164,92,.5); background:rgba(20,40,29,.6); padding:3mm 1mm; }
+  .p small { font-size:6.5pt; letter-spacing:2px; text-transform:uppercase; color:var(--gold); display:block; }
+  .p strong { font-family:'Playfair Display',serif; font-size:19pt; }
+  .deal { margin-top:6mm; background:var(--gold); color:var(--green); padding:3mm 6mm; font-weight:600; font-size:10pt; }
+  .deal span { font-family:'Playfair Display',serif; font-style:italic; font-size:12pt; }
+  .bottom { margin-top:auto; display:flex; align-items:center; justify-content:space-between; width:100%; gap:5mm; }
+  .call { text-align:left; }
+  .call small { font-size:7.5pt; letter-spacing:3px; text-transform:uppercase; color:var(--gold); }
+  .call .num { font-family:'Playfair Display',serif; font-size:21pt; display:block; }
+  .call .names { font-size:7.5pt; opacity:.85; }
+  .qr { background:var(--cream); padding:2mm; text-align:center; }
+  .qr img { width:24mm; height:24mm; display:block; }
+  .qr div { color:var(--green); font-size:6pt; margin-top:1mm; font-weight:600; }
+  .fine { font-size:6.5pt; opacity:.65; margin-top:4mm; }
+  @media print { body { background:none; padding:0; } }
+</style>
+</head>
+<body>
+<div class="flyer">
+  <div class="bg"></div>
+  <div class="frame"></div>
+
+  <div class="brand">Tannentaxi</div>
+  <div class="tag">Weihnachtsbaum-Lieferservice · Soltau</div>
+
+  <h1>Der Baum fährt Taxi.<br><em>Sie nicht.</em></h1>
+  <p class="sub">Kein Schleppen, keine Nadeln im Auto. Sie kaufen Ihren Baum – wir bringen ihn noch am selben Tag zu Ihnen nach Hause.</p>
+
+  <div class="steps">
+    <div class="step"><b>01</b><span>Baum kaufen</span></div>
+    <div class="step"><b>02</b><span>Uns anrufen</span></div>
+    <div class="step"><b>03</b><span>Zurücklehnen</span></div>
+  </div>
+
+  <div class="prices">
+    <div class="p"><small>bis 1,50 m</small><strong>15 €</strong></div>
+    <div class="p"><small>bis 2,00 m</small><strong>20 €</strong></div>
+    <div class="p"><small>über 2,00 m</small><strong>25 €</strong></div>
+  </div>
+
+  <div class="deal"><span>Flyer-Bonus:</span> Mit diesem Flyer stellen wir Ihren Baum gratis auf!</div>
+
+  <div class="bottom">
+    <div class="call">
+      <small>Baum gekauft? Anrufen!</small>
+      <span class="num">01573 256 2556</span>
+      <span class="names">Jonathan Reisewitz &amp; Jakob Weber</span>
+    </div>
+    <div class="qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://tannentaxi.github.io" alt="QR-Code">
+      <div>tannentaxi.github.io</div>
+    </div>
+  </div>
+  <div class="fine">Egal ob Supermarkt, Baumarkt oder Hofverkauf – überall in Soltau &amp; Umgebung. Bar oder per Überweisung.</div>
+</div>
+</body>
+</html>
